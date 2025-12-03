@@ -31,7 +31,7 @@ public class Inventory : MonoBehaviour
 
     public void RemoveItemFromInventory(ItemObject item)
     {
-        if (gameManager.currentState == GameState.Gameplay && items.Count > 0) // Ensure we are in gameplay state and have items
+        if (items.Count > 0) // Ensure we have items
         {
             Vector3 newPosition = transform.position + transform.forward + new Vector3(0, 1, 0); // Position in front of player
             Quaternion newRotation = transform.rotation * Quaternion.Euler(0, 0, 180); // Rotate to face player
@@ -41,7 +41,6 @@ public class Inventory : MonoBehaviour
 
             items.Remove(item); // Remove item from inventory
             Destroy(item.gameObject); // Destroy the inventory item object
-
             OnInventoryChanged?.Invoke(); // Notify player of inventory change
         }
     }
@@ -59,8 +58,8 @@ public class Inventory : MonoBehaviour
     {
         if (i >= 0 && i < items.Count)
         {
-            items.RemoveAt(i);
-            OnInventoryChanged?.Invoke();
+            ItemObject item = items[i];
+            RemoveItemFromInventory(item); 
         }
     }
 
